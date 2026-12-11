@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Android Cache Cleaner</string>
+    <string name="tagline">Free up storage safely — app data is never touched</string>
+    <string name="tagline_freed">%1$s freed so far</string>
+
+    <string name="theme_system">Auto</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="storage_title">Device storage</string>
+    <string name="storage_free">%1$s free</string>
+    <string name="storage_total">of %1$s</string>
+    <string name="storage_unknown">Unavailable</string>
+    <string name="stat_cache_found">Cache found</string>
+    <string name="stat_selected">Selected to clean</string>
+    <string name="stat_dash">—</string>
+
+    <string name="setup_title">Finish setup</string>
+    <string name="setup_accessibility">Accessibility service</string>
+    <string name="setup_accessibility_desc">Opens each app\'s Storage page and taps Clear cache. Find it under Accessibility › Downloaded apps.</string>
+    <string name="setup_usage">Usage access</string>
+    <string name="setup_usage_desc">Reads cache sizes so only apps worth cleaning are opened.</string>
+    <string name="setup_battery">Unrestricted battery</string>
+    <string name="setup_battery_desc">Stops Vivo from killing the service mid-run, which makes Android report it as malfunctioning and turn it off.</string>
+    <string name="setup_enable">Enable</string>
+    <string name="setup_done">On</string>
+
+    <string name="progress_running">Cleaning cache…</string>
+    <string name="progress_paused">Paused</string>
+    <string name="progress_count">%1$d of %2$d</string>
+    <string name="progress_hint">Don\'t touch the screen. You can pause or stop from the floating panel.</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="stop">Stop</string>
+
+    <string name="result_finished">Cleaning complete</string>
+    <string name="result_stopped">Cleaning stopped</string>
+    <string name="result_freed">%1$s freed</string>
+    <string name="result_measuring">Measuring freed space…</string>
+    <string name="result_cleared">Cleared</string>
+    <string name="result_empty">Already empty</string>
+    <string name="result_skipped">Skipped</string>
+    <string name="dismiss">Dismiss</string>
+
+    <string name="filter_threshold">Minimum cache per app</string>
+    <string name="filter_system">Include system apps</string>
+    <string name="mb_value">%1$d MB</string>
+    <string name="any_size">Any size</string>
+
+    <string name="apps_title">Apps with cache</string>
+    <string name="select_all">All</string>
+    <string name="select_none">None</string>
+    <string name="refresh">Refresh</string>
+    <string name="system_app">System app</string>
+    <string name="empty_no_access">Grant usage access to see which apps have cache.</string>
+    <string name="empty_no_apps">No app has more cache than the selected minimum.</string>
+
+    <string name="action_enable_accessibility">Enable accessibility service</string>
+    <string name="action_grant_usage">Grant usage access</string>
+    <string name="action_analyzing">Analyzing…</string>
+    <string name="action_select">Select apps to clean</string>
+    <string name="action_clean">Clean %1$s · %2$s</string>
+
+    <string name="intro_title">Before you start</string>
+    <string name="intro_message">Your phone will open each selected app\'s Storage page and tap Clear cache automatically. Clear storage and app data are never tapped.\n\nPlease don\'t touch the screen while it runs. Use the floating panel to pause or stop.</string>
+    <string name="intro_start">Start cleaning</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+
+    <string name="open_settings_failed">Could not open settings: %1$s</string>
+
+    <string name="footer_developer">Majid Ali · Full Stack Developer · Islamabad, Pakistan</string>
+    <string name="footer_website">majidev.netlify.app</string>
+    <string name="footer_website_url">https://majidev.netlify.app</string>
+    <string name="terms_title">Terms of Use</string>
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="terms_body">By using Android Cache Cleaner, you authorize it to operate Android settings through Accessibility. You remain responsible for using the app on your device. Cache-clearing behavior depends on each app and the Android/Vivo interface.</string>
+    <string name="privacy_body">Android Cache Cleaner does not collect, sell, or upload personal data. Cache statistics are read locally on this device. Accessibility actions are used only to navigate Android app-storage screens after you start cleaning.</string>
+
+    <string name="accessibility_description">Opens the Storage page of the apps you select and taps Clear cache. It runs only after you tap Clean, only inside Android Settings, and never taps Clear storage or Clear data.</string>
+
+    <string name="steps_title">Cache steps on this phone</string>
+    <string name="steps_auto">Automatic: built-in labels for Pixel, Samsung, Xiaomi, Oppo, Realme, OnePlus, Vivo, Huawei, Honor, Motorola, Tecno, Infinix and more, in several languages.</string>
+    <string name="steps_app_info">App info</string>
+    <string name="steps_custom_note">Your labels are tried first, then the built-in ones.</string>
+    <string name="steps_safety">Only Clear cache is ever tapped. Clear data, Clear storage, Manage space and similar buttons are always blocked.</string>
+    <string name="steps_teach">Teach</string>
+    <string name="steps_edit">Edit</string>
+    <string name="steps_reset">Use automatic</string>
+    <string name="steps_saved">Cache steps saved</string>
+
+    <string name="steps_dialog_title">Your phone\'s cache steps</string>
+    <string name="steps_dialog_help">Type the button labels exactly as they appear on your screen (case doesn\'t matter). Separate alternatives with commas.</string>
+    <string name="steps_field_storage">1. On App info, tap</string>
+    <string name="steps_field_storage_hint">e.g. Storage and cache</string>
+    <string name="steps_field_storage_help">Leave empty if Clear cache is on App info itself.</string>
+    <string name="steps_field_clear">2. Button that clears cache</string>
+    <string name="steps_field_clear_hint">e.g. Clear cache</string>
+    <string name="steps_field_confirm">3. Confirmation button (optional)</string>
+    <string name="steps_field_confirm_hint">e.g. OK</string>
+    <string name="steps_field_confirm_help">Only tapped in a pop-up that mentions cache and not data.</string>
+    <string name="save">Save</string>
+    <string name="error_blocked">“%1$s” could delete app data, so it can\'t be used.</string>
+    <string name="error_clear_required">Enter the label of the button that clears cache.</string>
+
+    <string name="teach_intro_title">Teach your phone\'s steps</string>
+    <string name="teach_intro_message">Settings will open App info for %1$s.
+
+Clear its cache yourself the way you normally do, for example Storage and cache › Clear cache. The app remembers the buttons you tap. Then tap Done on the floating panel.
+
+Don\'t tap Clear data or Clear storage.</string>
+    <string name="teach_open">Open App info</string>
+    <string name="teach_overlay_title">Teaching · %1$s</string>
+    <string name="teach_overlay_hint">Tap the buttons you use to clear cache, then tap Done. Drag this panel if it\'s in the way.</string>
+    <string name="teach_done">Done</string>
+    <string name="teach_no_taps">No taps were recorded. Try again and tap the buttons inside Settings.</string>
+    <string name="teach_failed">Could not open App info.</string>
+
+    <string name="schedule_switch">Clean on a schedule</string>
+    <string name="schedule_daily">Daily</string>
+    <string name="schedule_3days">Every 3 days</string>
+    <string name="schedule_weekly">Weekly</string>
+    <string name="schedule_time">Time</string>
+    <string name="schedule_charging">Only while charging</string>
+    <string name="schedule_note">Android can\'t tap through Settings while the phone is locked, so a scheduled run starts the next time you unlock the phone after that time, with 10 seconds to skip. It uses your filters and ticked apps.</string>
+    <string name="schedule_next">Next run: %1$s</string>
+    <string name="schedule_due">Due: starts the next time you unlock your phone</string>
+    <string name="schedule_due_charging">Due: starts the next time your phone is unlocked and charging</string>
+    <string name="auto_overlay_title">Auto-clean starts in %1$d s</string>
+    <string name="auto_overlay_detail">%1$s · %2$s</string>
+    <string name="auto_start_now">Start now</string>
+    <string name="auto_skip">Skip</string>
+
+    <string name="options_title">Options</string>
+    <string name="options_min">Min %1$d MB</string>
+    <string name="options_no_system">No system apps</string>
+    <string name="options_schedule_on">Auto: %1$s</string>
+    <string name="options_schedule_off">Auto-clean off</string>
+    <string name="options_custom_steps">Custom steps</string>
+    <string name="show_more">Show %1$d more</string>
+    <string name="show_less">Show fewer</string>
+
+    <plurals name="apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+</resources>

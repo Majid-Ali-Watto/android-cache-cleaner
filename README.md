@@ -1,11 +1,11 @@
-# My Cache Cleaner
+# Android Cache Cleaner
 
-Android cache-cleaning app for Vivo/Funtouch OS devices. The app uses Android Accessibility to open storage settings and attempt to clear app caches.
+Android cache-cleaning app. It uses Android Accessibility to open each app's storage settings and tap **Clear cache**. It never taps Clear data or Clear storage. Built-in labels cover most Android skins (Pixel, Samsung, Xiaomi, Oppo, Realme, OnePlus, Vivo, Huawei, Honor, Motorola, Tecno, Infinix) in several languages, and you can teach it your phone's exact buttons.
 
 ## Requirements
 
 - Docker
-- Vivo or another Android 10+ device
+- An Android 8.0+ phone
 - A USB cable or file transfer method
 
 ## Build
@@ -19,62 +19,133 @@ make build
 The build creates:
 
 ```text
-MyCacheCleaner.apk
+android-cache-cleaner.apk
 ```
+
+## Release build (for sharing)
+
+Debug builds get a new random signing key every time, so a newer debug APK can't install over an older one. To share the app, sign it with one permanent key:
+
+```bash
+make keystore   # once: creates ~/.android-cache-cleaner/release.jks + keystore.properties
+make release    # builds the signed android-cache-cleaner-release.apk
+```
+
+- The key and its random password stay in `~/.android-cache-cleaner/`, readable only by you. They never enter the repo, the Docker build context, or an image layer (`make release` passes them as BuildKit secrets).
+- **Back up `~/.android-cache-cleaner/`** (for example to an encrypted drive or a password manager). If it's lost, people must uninstall the app before they can install your next version.
+- Before each new release, raise `versionCode` (and `versionName`) in `app/build.gradle.kts`. Android only installs an update over the old app when the version code is higher and the signing key matches.
+- `make release` needs Docker with BuildKit (the default since Docker 23).
+
+## Sharing
+
+- Send `android-cache-cleaner-release.apk` directly, or attach it to a GitHub Release.
+- On Android 13+, sideloaded apps can't turn on accessibility until the user allows it: **Settings › Apps › Android Cache Cleaner › ⋮ › Allow restricted settings**.
+- Google Play isn't an option: its policy only allows the Accessibility API for apps that assist people with disabilities.
 
 ## Install
 
-1. Copy `MyCacheCleaner.apk` to the phone.
+> Upgrading from the old **My Cache Cleaner** build? The app id changed to `com.majidev.androidcachecleaner`, so uninstall the old app first, then turn on accessibility for **Android Cache Cleaner**.
+
+1. Copy `android-cache-cleaner.apk` to the phone.
 2. Allow the Files app to install unknown apps.
 3. If Play Protect blocks the app, approve installation temporarily.
-4. Open **My Cache Cleaner**.
+4. Open **Android Cache Cleaner**.
 
-## Enable Accessibility
+## Setup
 
-1. Tap **Enable Accessibility Service**.
-2. Open **My Cache Cleaner** under accessibility/downloaded apps.
-3. Turn the service on and confirm the Vivo restricted-settings prompt.
-4. Return to the app.
-5. Tap **Start Cleaning Cache**.
+Open the app. The **Finish setup** card lists three items; tap **Enable** on each:
 
-## Vivo Battery Setup
+1. **Accessibility service**: open **Android Cache Cleaner** under Accessibility › Downloaded apps, turn it on, and confirm the Vivo restricted-settings prompt.
+2. **Usage access**: lets the app read cache sizes, so it only opens apps worth cleaning.
+3. **Unrestricted battery**: stops Vivo from killing the service during a run.
 
-Allow background running if needed:
+If the battery prompt doesn't appear on your Vivo, set it manually:
 
 ```text
-Settings > Battery > High background power consumption > My Cache Cleaner
+Settings > Battery > High background power consumption > Android Cache Cleaner
 ```
+
+## Using the app
+
+- The app lists every app with cache, largest first, with the total reclaimable space.
+- The list shows the 30 biggest caches first; tap **Show more** for the rest.
+- Filters, cache steps and the schedule are grouped under **Options** (collapsed by default). Use **Minimum cache per app** and **Include system apps** to filter the list. Untick apps you want to keep; unticked apps stay unticked on later scans.
+- Tap **Clean N apps**. The phone opens each app's Storage page and taps **Clear cache**. **Clear storage**/**Clear data** are never tapped.
+- While it runs, a floating panel over Settings shows progress and has **Pause**/**Resume** and **Stop**.
+- Each app gets at most 25 seconds. Apps without a Storage page or a cache button are skipped.
+- When it finishes, the app reports how many apps were cleared, already empty, or skipped, and how much space was freed.
+
+## Automatic cleaning
+
+Under **Options**, turn on **Clean on a schedule** and pick **Daily**, **Every 3 days** or **Weekly**, a time, and optionally **Only while charging**.
+
+Android doesn't let an app tap through Settings while the phone is locked. So when the scheduled time passes, the run is marked as due. It starts the next time the phone is unlocked (and charging, if you chose that). A floating panel counts down 10 seconds with **Start now** and **Skip**. A scheduled run uses the same filters and ticked apps as a manual run. If nothing has enough cache, it does nothing.
+
+The schedule survives reboots and app updates. It needs the accessibility service to stay on, so also grant **Unrestricted battery**.
+
+## Cache steps for your phone
+
+Android skins label the cache screens differently. Vivo, for example, uses **App info › Storage and cache › Clear cache**. The **Cache steps on this phone** card under **Options** lets you set your phone's exact path:
+
+- **Teach**: Settings opens App info for one app. Clear its cache yourself the way you normally do, then tap **Done** on the floating panel. The app records the buttons you tapped and shows them for review before saving.
+- **Edit**: type the labels yourself:
+  1. *On App info, tap*: e.g. `Storage and cache` (leave empty if Clear cache is on App info itself)
+  2. *Button that clears cache*: e.g. `Clear cache`
+  3. *Confirmation button* (optional): e.g. `OK`
+
+  Separate alternatives with commas. Labels must match the screen text; case doesn't matter.
+- **Use automatic**: removes your labels and uses only the built-in ones.
+
+Your labels are tried first, then the built-in ones.
+
+### Safety
+
+- Every tap is checked against a blocklist (Clear data, Clear storage, Manage space, Uninstall, Force stop, Disable, Reset…, in several languages). Custom labels that match it can't be saved.
+- A confirmation button is tapped only in a pop-up that mentions cache and doesn't mention data, accounts or databases.
+- The service receives no events until you tap **Clean** or **Teach**, and only from the Settings app of your phone (detected at runtime).
+- Xiaomi/MIUI/HyperOS phones that only offer cache clearing behind a **Clear data** menu aren't supported, because that button is blocked.
 
 ## Make Targets
 
 ```bash
-make build          # Build Docker image and extract MyCacheCleaner.apk
+make build          # Build Docker image and extract the debug android-cache-cleaner.apk
+make keystore       # Create the release signing key once (outside the repo)
+make release        # Build the signed android-cache-cleaner-release.apk
 make apk            # Alias for make build
 make docker-status  # Check Docker access
 make clean          # Remove APK, Docker container, and image
 ```
 
+## "App is malfunctioning" / Accessibility turns itself off
+
+Android turns off an accessibility service and labels it "malfunctioning" or "not working" when its process crashes or freezes. Versions before 1.1 could freeze while repeatedly scrolling a Storage page, which caused this. Version 1.1 throttles event handling and limits each app to 25 seconds.
+
+If it still happens:
+
+1. Grant **Unrestricted battery** (see Setup); Vivo's background killer has the same effect as a crash.
+2. In Settings › Accessibility, turn Android Cache Cleaner off and on again. A reinstall is not needed.
+3. If it keeps happening, capture a log as described below.
+
 ## If It Crashes After Enabling Accessibility
 
 1. Uninstall the previous version completely.
 2. Reboot the phone once.
-3. Install `MyCacheCleaner.apk` again.
+3. Install `android-cache-cleaner.apk` again.
 4. Re-enable accessibility and reproduce the crash.
 5. If it still happens, connect the phone to a computer with USB debugging enabled and run:
 
 ```bash
-adb logcat -v time *:E | grep -E 'AndroidRuntime|FATAL|com.majidev.mycachecleaner'
+adb logcat -v time *:E | grep -E 'AndroidRuntime|FATAL|com.majidev.androidcachecleaner'
 ```
 
 Send the matching exception and stack trace. Source-only changes cannot identify the exact Vivo-side crash without this log.
 
 ## Notes
 
-- Android settings labels vary by device and language.
-- Supported storage labels include `Storage`, `Storage & cache`, and `Storage and cache`.
-- Cache clearing depends on each app and the Android/Vivo settings UI.
+- Android settings labels vary by device and language. If cleaning skips every app, use **Teach** or **Edit** in the Cache steps card.
+- Cache clearing depends on each app and the phone's Settings UI.
 - Some apps do not expose a clear-cache button.
-- Installed system apps and user apps are both scanned.
+- System apps are included by default; turn off **Include system apps** to skip them.
 
 ## First-Time Developer Setup
 
@@ -123,21 +194,21 @@ make build
 The Docker build uses pinned Gradle 8.2 and creates:
 
 ```text
-MyCacheCleaner.apk
+android-cache-cleaner.apk
 ```
 
-Do not commit `gradle-8.2-bin.zip` or `MyCacheCleaner.apk`; `.gitignore` excludes both.
+Do not commit `gradle-8.2-bin.zip` or `android-cache-cleaner.apk`; `.gitignore` excludes both.
 
 ### 6. Install on the Vivo phone
 
-1. Copy `MyCacheCleaner.apk` to the phone.
+1. Copy `android-cache-cleaner.apk` to the phone.
 2. Enable installation from the source app.
 3. Approve Play Protect if prompted.
 4. Open the app.
 
 ### 7. Configure phone permissions
 
-- Enable My Cache Cleaner under Accessibility > Downloaded apps.
+- Enable Android Cache Cleaner under Accessibility > Downloaded apps.
 - Enable Usage Access for cache-size filtering.
 - Allow high background power consumption if Vivo battery controls stop the app.
 
@@ -153,7 +224,7 @@ USB debugging is optional. To use it:
 
 ```bash
 adb logcat -c
-adb logcat -v time | grep -E 'AndroidRuntime|FATAL|com.majidev.mycachecleaner'
+adb logcat -v time | grep -E 'AndroidRuntime|FATAL|com.majidev.androidcachecleaner'
 ```
 
 ### 9. Git workflow

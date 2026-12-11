@@ -1,0 +1,12 @@
+# Keep secrets, outputs and local state out of the Docker build context.
+.git
+.gradle
+**/build
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.idea
+*.iml

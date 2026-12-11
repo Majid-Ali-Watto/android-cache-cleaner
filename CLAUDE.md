@@ -2,11 +2,13 @@
 
 ## Project
 
-Native Kotlin Android app that uses AccessibilityService to open app Storage pages and click cache-clearing controls on Vivo/Funtouch OS devices.
+Native Kotlin Android app that uses AccessibilityService to open app Storage pages and tap Clear cache on Android devices (built-in labels for most Android skins, including Vivo/Funtouch OS, plus user-taught labels).
 
 ## Commands
 
-- `make build` — build Docker image and extract `MyCacheCleaner.apk`
+- `make build` — build Docker image and extract `android-cache-cleaner.apk`
+- `make keystore` — create the release signing key once in `~/.android-cache-cleaner/` (never in the repo)
+- `make release` — build the signed `android-cache-cleaner-release.apk`
 - `make docker-status` — verify Docker access
 - `make clean` — remove generated APK and Docker resources
 

@@ -6,7 +6,7 @@ These instructions apply to the Android cache cleaner project.
 
 ## Coding conventions
 
-- Kotlin source belongs under `app/src/main/java/com/majidev/mycachecleaner/`.
+- Kotlin source belongs under `app/src/main/java/com/majidev/androidcachecleaner/`.
 - Android resources belong under `app/src/main/res/`.
 - Use plain Android widgets unless a migration is explicitly requested.
 - Keep UI text, permissions, and accessibility behavior consistent with the README.

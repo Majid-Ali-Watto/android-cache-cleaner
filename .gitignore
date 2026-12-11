@@ -17,7 +17,9 @@ local.properties
 Thumbs.db
 
 # Docker/build artifacts
-MyCacheCleaner.apk
+*.apk
+*.aab
+keystore.properties
 
 # Gradle distributions
 # Keep the pinned distribution local only.

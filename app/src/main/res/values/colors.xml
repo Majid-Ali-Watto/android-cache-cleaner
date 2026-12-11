@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F4F6FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="outline">#E2E8F0</color>
+    <color name="primary">#2563EB</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#DBEAFE</color>
+    <color name="on_primary_container">#1E3A8A</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="disabled">#CBD5E1</color>
+    <color name="success">#16A34A</color>
+    <color name="warning">#D97706</color>
+    <color name="danger">#DC2626</color>
+    <color name="danger_container">#FEE2E2</color>
+    <color name="ripple">#1F2563EB</color>
+
+    <!-- Floating overlay shown over Android Settings; identical in both themes. -->
+    <color name="overlay_background">#F2111827</color>
+    <color name="overlay_text">#F9FAFB</color>
+    <color name="overlay_text_secondary">#9CA3AF</color>
+</resources>
