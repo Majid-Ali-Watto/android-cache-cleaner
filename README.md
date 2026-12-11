@@ -2,6 +2,15 @@
 
 Android cache-cleaning app. It uses Android Accessibility to open each app's storage settings and tap **Clear cache**. It never taps Clear data or Clear storage. Built-in labels cover most Android skins (Pixel, Samsung, Xiaomi, Oppo, Realme, OnePlus, Vivo, Huawei, Honor, Motorola, Tecno, Infinix) in several languages, and you can teach it your phone's exact buttons.
 
+## Download
+
+**[Download the latest APK](https://github.com/Majid-Ali-Watto/android-cache-cleaner/releases/latest/download/android-cache-cleaner-release.apk)** (Android 8.0+). Release notes and older versions are on the [Releases page](https://github.com/Majid-Ali-Watto/android-cache-cleaner/releases).
+
+After installing:
+
+1. On Android 13+, go to **Settings › Apps › Android Cache Cleaner › ⋮ › Allow restricted settings**. Android blocks accessibility for downloaded apps until you do this.
+2. Open the app and complete the **Finish setup** card (see [Setup](#setup)).
+
 ## Requirements
 
 - Docker
