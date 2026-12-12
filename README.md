@@ -11,6 +11,31 @@ After installing:
 1. On Android 13+, go to **Settings › Apps › Android Cache Cleaner › ⋮ › Allow restricted settings**. Android blocks accessibility for downloaded apps until you do this.
 2. Open the app and complete the **Finish setup** card (see [Setup](#setup)).
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/main-light.png" alt="Main screen in light theme: free storage, cache found, and apps with cache" width="240"></td>
+    <td align="center" width="33%"><img src="docs/screenshots/main-dark.png" alt="Main screen in dark theme" width="240"></td>
+    <td align="center" width="33%"><img src="docs/screenshots/options.png" alt="Options expanded: minimum cache per app, system apps toggle, and cache steps" width="240"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Main screen</b><br><sub>Storage, cache found, apps to clean</sub></td>
+    <td align="center"><b>Dark theme</b><br><sub>Light, Dark or Auto</sub></td>
+    <td align="center"><b>Options</b><br><sub>Filters and cache steps</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/schedule.png" alt="Clean on a schedule: daily, every 3 days or weekly, time, and charging option" width="240"></td>
+    <td align="center"><img src="docs/screenshots/cache-steps.png" alt="Dialog for typing your phone's cache steps" width="240"></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Schedule</b><br><sub>Automatic cleaning</sub></td>
+    <td align="center"><b>Cache steps</b><br><sub>Match your phone's labels</sub></td>
+    <td></td>
+  </tr>
+</table>
+
 ## Requirements
 
 - Docker
