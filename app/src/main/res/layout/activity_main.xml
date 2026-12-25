@@ -199,6 +199,12 @@
                     android:id="@+id/setupAccessibility"
                     layout="@layout/item_setup" />
 
+                <TextView
+                    android:id="@+id/restrictedLink"
+                    style="@style/Link"
+                    android:layout_marginStart="14dp"
+                    android:text="@string/restricted_link" />
+
                 <include
                     android:id="@+id/setupUsage"
                     layout="@layout/item_setup" />

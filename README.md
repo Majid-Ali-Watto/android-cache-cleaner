@@ -4,11 +4,11 @@ Android cache-cleaning app. It uses Android Accessibility to open each app's sto
 
 ## Download
 
-**[Download the latest APK](https://github.com/Majid-Ali-Watto/android-cache-cleaner/releases/latest/download/android-cache-cleaner-release.apk)** (Android 8.0+). Release notes and older versions are on the [Releases page](https://github.com/Majid-Ali-Watto/android-cache-cleaner/releases).
+**[Download the latest APK](https://github.com/Majid-Ali-Watto/android-cache-cleaner/releases/latest/download/android-cache-cleaner-release.apk)** (Android 8.0+, see [Android versions](#android-versions)). Release notes and older versions are on the [Releases page](https://github.com/Majid-Ali-Watto/android-cache-cleaner/releases).
 
 After installing:
 
-1. On Android 13+, go to **Settings › Apps › Android Cache Cleaner › ⋮ › Allow restricted settings**. Android blocks accessibility for downloaded apps until you do this.
+1. On Android 13+, allow restricted settings, or the accessibility switch stays greyed out. See [Accessibility switch greyed out](#accessibility-switch-greyed-out-restricted-setting).
 2. Open the app and complete the **Finish setup** card (see [Setup](#setup)).
 
 ## Screenshots
@@ -27,12 +27,12 @@ After installing:
   <tr>
     <td align="center"><img src="docs/screenshots/schedule.png" alt="Clean on a schedule: daily, every 3 days or weekly, time, and charging option" width="240"></td>
     <td align="center"><img src="docs/screenshots/cache-steps.png" alt="Dialog for typing your phone's cache steps" width="240"></td>
-    <td></td>
+    <td align="center"><img src="docs/screenshots/restricted-guide.png" alt="Guide for the greyed-out accessibility switch: how to allow it and why Android blocks it" width="240"></td>
   </tr>
   <tr>
     <td align="center"><b>Schedule</b><br><sub>Automatic cleaning</sub></td>
     <td align="center"><b>Cache steps</b><br><sub>Match your phone's labels</sub></td>
-    <td></td>
+    <td align="center"><b>Accessibility guide</b><br><sub>Fix the greyed-out switch</sub></td>
   </tr>
 </table>
 
@@ -73,7 +73,7 @@ make release    # builds the signed android-cache-cleaner-release.apk
 ## Sharing
 
 - Send `android-cache-cleaner-release.apk` directly, or attach it to a GitHub Release.
-- On Android 13+, sideloaded apps can't turn on accessibility until the user allows it: **Settings › Apps › Android Cache Cleaner › ⋮ › Allow restricted settings**.
+- On Android 13+, sideloaded apps can't turn on accessibility until the user [allows it](#accessibility-switch-greyed-out-restricted-setting).
 - Google Play isn't an option: its policy only allows the Accessibility API for apps that assist people with disabilities.
 
 ## Install
@@ -89,7 +89,7 @@ make release    # builds the signed android-cache-cleaner-release.apk
 
 Open the app. The **Finish setup** card lists three items; tap **Enable** on each:
 
-1. **Accessibility service**: open **Android Cache Cleaner** under Accessibility › Downloaded apps, turn it on, and confirm the Vivo restricted-settings prompt.
+1. **Accessibility service**: open **Android Cache Cleaner** under Accessibility › Downloaded apps, and turn it on. If the switch is greyed out, see [below](#accessibility-switch-greyed-out-restricted-setting).
 2. **Usage access**: lets the app read cache sizes, so it only opens apps worth cleaning.
 3. **Unrestricted battery**: stops Vivo from killing the service during a run.
 
@@ -149,6 +149,39 @@ make apk            # Alias for make build
 make docker-status  # Check Docker access
 make clean          # Remove APK, Docker container, and image
 ```
+
+## Android versions
+
+| Android version | What to do |
+|---|---|
+| 7 or older | Not supported; the app can't be installed |
+| 8 – 12 | Turn on accessibility |
+| 13 and newer | [Allow restricted settings](#accessibility-switch-greyed-out-restricted-setting) first, then turn on accessibility |
+| 17 with Advanced Protection on | Doesn't work: Android [blocks accessibility](https://www.androidauthority.com/android-17-beta-2-advanced-protection-mode-accessibility-apps-3648860) for apps that aren't accessibility tools. It can only be allowed by turning Advanced Protection off |
+
+- **Phone brand matters too.** If your phone's button names differ from the built-in ones, use **Teach** once. Some Xiaomi phones aren't supported (see [Safety](#safety)).
+- **Installing may need an extra step.** Google is introducing [developer verification](https://developer.android.com/developer-verification), planned from September 30, 2026 in Brazil, Indonesia, Singapore and Thailand, and worldwide in 2027. Where it applies, installing an APK from an unverified developer needs a one-time "advanced flow" on the phone.
+
+## Accessibility switch greyed out ("Restricted setting")
+
+The app shows this guide too: tap **Switch greyed out?** on the **Finish setup** card.
+
+1. In Accessibility settings, tap the greyed-out **Android Cache Cleaner** entry so the "Restricted setting" message appears, then close it.
+2. Long-press the app's icon on the home screen and tap **App info**.
+3. Tap **⋮** (top right) **› Allow restricted settings** and confirm. If there's no ⋮, scroll to the bottom of the page.
+4. Close Settings completely, reopen **Accessibility** and turn the app on.
+
+If the option is missing, connect the phone to a computer with USB debugging enabled and run:
+
+```bash
+adb shell appops set com.majidev.androidcachecleaner ACCESS_RESTRICTED_SETTINGS allow
+```
+
+**Why Android does this:** accessibility lets an app read the screen and tap buttons, and harmful apps misuse it. Android 13 and newer therefore block it for apps installed from a downloaded file until you allow it yourself. It doesn't mean a problem was found in this app. Only allow it for apps you trust.
+
+**What this app does with it:** it opens the Storage page of the apps you select and taps **Clear cache**, only inside Android Settings, and only when you tap **Clean** or **Teach** or a schedule you turned on runs. It never taps Clear data or Clear storage.
+
+**Your data:** the app sends no data anywhere. It has no internet permission, so it can't.
 
 ## "App is malfunctioning" / Accessibility turns itself off
 

@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
 import android.os.SystemClock
@@ -70,6 +71,7 @@ class MainActivity : Activity() {
     private lateinit var statSelectedApps: TextView
     private lateinit var setupCard: View
     private lateinit var setupAccessibility: View
+    private lateinit var restrictedLink: View
     private lateinit var setupUsage: View
     private lateinit var setupBattery: View
     private lateinit var stepsPath: TextView
@@ -205,6 +207,7 @@ class MainActivity : Activity() {
         statSelectedApps = findViewById(R.id.statSelectedApps)
         setupCard = findViewById(R.id.setupCard)
         setupAccessibility = findViewById(R.id.setupAccessibility)
+        restrictedLink = findViewById(R.id.restrictedLink)
         setupUsage = findViewById(R.id.setupUsage)
         setupBattery = findViewById(R.id.setupBattery)
         stepsPath = findViewById(R.id.stepsPath)
@@ -286,6 +289,7 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.linkPrivacy).setOnClickListener {
             showInfo(R.string.privacy_title, R.string.privacy_body)
         }
+        restrictedLink.setOnClickListener { showRestrictedGuide() }
         btnClean.setOnClickListener { onPrimaryAction() }
         btnTeach.setOnClickListener { startTeaching() }
         findViewById<View>(R.id.optionsToggle).setOnClickListener {
@@ -432,6 +436,9 @@ class MainActivity : Activity() {
 
     private fun renderSetup() {
         renderSetupRow(setupAccessibility, accessibilityEnabled)
+        // Android 13+ greys out the switch for apps installed from a downloaded APK.
+        restrictedLink.visibility =
+            if (!accessibilityEnabled && Build.VERSION.SDK_INT >= 33) View.VISIBLE else View.GONE
         renderSetupRow(setupUsage, usageAccessGranted)
         renderSetupRow(setupBattery, batteryUnrestricted)
         val allDone = accessibilityEnabled && usageAccessGranted && batteryUnrestricted
@@ -818,9 +825,22 @@ class MainActivity : Activity() {
         return enabled.split(':').any { ComponentName.unflattenFromString(it) == service }
     }
 
-    private fun openSettings(action: String) {
+    private fun showRestrictedGuide() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.restricted_title)
+            .setMessage(R.string.restricted_body)
+            .setPositiveButton(R.string.restricted_app_info) { _, _ ->
+                openSettings(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+            }
+            .setNeutralButton(R.string.restricted_accessibility) { _, _ ->
+                openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+            }
+            .show()
+    }
+
+    private fun openSettings(action: String, data: Uri? = null) {
         try {
-            startActivity(Intent(action))
+            startActivity(Intent(action, data))
         } catch (error: Exception) {
             Toast.makeText(
                 this,

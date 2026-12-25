@@ -19,6 +19,11 @@
     <string name="setup_title">Finish setup</string>
     <string name="setup_accessibility">Accessibility service</string>
     <string name="setup_accessibility_desc">Opens each app\'s Storage page and taps Clear cache. Find it under Accessibility › Downloaded apps.</string>
+    <string name="restricted_link">Switch greyed out? See why and how to fix it</string>
+    <string name="restricted_title">Android blocks accessibility at first</string>
+    <string name="restricted_body"><b>How to allow it</b>\n1. In Accessibility settings, tap the greyed-out Android Cache Cleaner entry so the “Restricted setting” message appears, then close it.\n2. Tap App info below, or long-press the app\'s icon and tap App info.\n3. Tap ⋮ (top right) › Allow restricted settings and confirm. If there\'s no ⋮, scroll to the bottom of the page.\n4. Close Settings completely, reopen Accessibility and turn the app on.\n\n<b>Why Android does this</b>\nAccessibility lets an app read the screen and tap buttons for you, and harmful apps misuse it. So Android 13 and newer block it for apps installed from a downloaded file until you allow it yourself. It doesn\'t mean a problem was found in this app. Only allow it for apps you trust.\n\n<b>What this app does with it</b>\n• Opens the Storage page of the apps you select and taps Clear cache.\n• Works only inside Android Settings, when you tap Clean or Teach, or when a schedule you turned on runs.\n• Never taps Clear data or Clear storage.\n• Sends no data anywhere. It has no internet permission, so it can\'t.</string>
+    <string name="restricted_app_info">App info</string>
+    <string name="restricted_accessibility">Accessibility</string>
     <string name="setup_usage">Usage access</string>
     <string name="setup_usage_desc">Reads cache sizes so only apps worth cleaning are opened.</string>
     <string name="setup_battery">Unrestricted battery</string>
@@ -76,7 +81,7 @@
     <string name="terms_title">Terms of Use</string>
     <string name="privacy_title">Privacy Policy</string>
     <string name="terms_body">By using Android Cache Cleaner, you authorize it to operate Android settings through Accessibility. You remain responsible for using the app on your device. Cache-clearing behavior depends on each app and the Android/Vivo interface.</string>
-    <string name="privacy_body">Android Cache Cleaner does not collect, sell, or upload personal data. Cache statistics are read locally on this device. Accessibility actions are used only to navigate Android app-storage screens after you start cleaning.</string>
+    <string name="privacy_body">Android Cache Cleaner does not collect, sell, or upload personal data. It has no internet permission, so it can\'t send data anywhere. Cache statistics are read locally on this device. Accessibility actions are used only to navigate Android app-storage screens after you start cleaning.</string>
 
     <string name="accessibility_description">Opens the Storage page of the apps you select and taps Clear cache. It runs only after you tap Clean, only inside Android Settings, and never taps Clear storage or Clear data.</string>
 
