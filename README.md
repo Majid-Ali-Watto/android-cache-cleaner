@@ -312,10 +312,4 @@ git push -u origin main
 
 ### AI assistant instructions
 
-Repository-specific guidance is stored in:
-
-- `.github/copilot-instructions.md` — GitHub Copilot
-- `CLAUDE.md` — Claude
-- `AGENTS.md` — general coding agents
-
-These files cover build commands, Android conventions, accessibility safety, destructive-action restrictions, and validation steps.
+Repository-specific guidance for Claude is stored in `CLAUDE.md`. It covers build commands, Android conventions, accessibility safety and destructive-action restrictions.

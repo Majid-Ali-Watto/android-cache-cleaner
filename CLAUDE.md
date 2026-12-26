@@ -22,3 +22,8 @@ Native Kotlin Android app that uses AccessibilityService to open app Storage pag
 6. Add cache-size filtering using Android storage APIs rather than opening every installed app.
 7. Keep the build reproducible with Gradle 8.2 and compile SDK 34.
 8. Do not commit APKs, keystores, local SDK settings, Gradle caches, or IDE files.
+9. Keep `minSdk = 26` and `targetSdk = 34`, and plain `android.app.Activity` widgets, unless a migration is requested.
+10. Never click "Manage storage" or app-data controls either.
+11. Keep accessibility code defensive: catch `RuntimeException`, and handle transient Vivo nodes and recycled `AccessibilityNodeInfo` objects.
+12. Do not remove or weaken accessibility declarations to suppress crash logs.
+13. Update `README.md` when setup, build, permissions, UI text or the APK workflow changes.
